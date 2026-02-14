@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Primeiros Acordes — Violão Básico</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#0f1a2e;
+      --panel2:#0c1629;
+      --text:#eaf0ff;
+      --muted:#b8c4e6;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 18px 40px rgba(0,0,0,.30);
+      --accent:#7aa6ff;
+      --accent2:#7cf0c5;
+      --warn:#ffcf5a;
+      --danger:#ff6b6b;
+      --good:#53e5a8;
+      --focus: rgba(122,166,255,.35);
+      --radius:18px;
+      --radius2:14px;
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    }
+    [data-theme="light"]{
+      --bg:#f7f9ff;
+      --panel:#ffffff;
+      --panel2:#f2f6ff;
+      --text:#0c1020;
+      --muted:#44507a;
+      --border:rgba(12,16,32,.12);
+      --shadow: 0 18px 40px rgba(15,25,55,.10);
+      --accent:#2a63ff;
+      --accent2:#1a9b79;
+      --warn:#b07a00;
+      --danger:#c34040;
+      --good:#118a5a;
+      --focus: rgba(42,99,255,.22);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1000px 600px at 20% -10%, rgba(122,166,255,.25), transparent 60%),
+                  radial-gradient(900px 500px at 110% 10%, rgba(124,240,197,.18), transparent 55%),
+                  radial-gradient(900px 500px at 30% 120%, rgba(255,207,90,.12), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      font-family:var(--font);
+      line-height:1.45;
+    }
+    a{color:inherit}
+    .container{max-width:1120px;margin:0 auto;padding:18px 16px 44px}
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(0,0,0,.35), transparent);
+      border-bottom:1px solid var(--border);
+    }
+    [data-theme="light"] .topbar{
+      background: linear-gradient(to bottom, rgba(247,249,255,.85), rgba(247,249,255,.55));
+    }
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+      padding:14px 0;
+    }
+    .brand{display:flex; align-items:center; gap:12px; min-width:220px}
+    .logo{
+      width:42px;height:42px;border-radius:14px;
+      display:grid;place-items:center;
+      background: linear-gradient(135deg, rgba(122,166,255,.22), rgba(124,240,197,.18));
+      border:1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .brand h1{margin:0;font-size:16px;letter-spacing:.2px}
+    .brand p{margin:0;color:var(--muted);font-size:12px}
+    .actions{display:flex;align-items:center;gap:10px}
+    .btn{
+      appearance:none;border:1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      color:var(--text);
+      padding:10px 12px;border-radius:14px;
+      cursor:pointer;
+      display:inline-flex; align-items:center; gap:10px;
+      font-weight:650;
+      box-shadow: 0 10px 18px rgba(0,0,0,.10);
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+      user-select:none;
+    }
+    [data-theme="light"] .btn{
+      background: linear-gradient(180deg, rgba(42,99,255,.10), rgba(42,99,255,.04));
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(122,166,255,.45)}
+    .btn:active{transform: translateY(0)}
+    .btn.primary{
+      border-color: rgba(122,166,255,.5);
+      background: linear-gradient(180deg, rgba(122,166,255,.22), rgba(122,166,255,.10));
+    }
+    .btn.ghost{
+      background: transparent;
+      box-shadow:none;
+    }
+    .btn.small{padding:8px 10px;border-radius:12px;font-weight:650}
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 10px;border-radius:999px;
+      border:1px solid var(--border);
+      color:var(--muted); font-size:12px;
+      background: rgba(255,255,255,.04);
+    }
+
+    nav{
+      display:flex; flex-wrap:wrap; gap:8px;
+      padding:12px 0 14px;
+    }
+    .tab{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color:var(--muted);
+      padding:10px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:650;
+      transition: background .12s ease, border-color .12s ease, color .12s ease, transform .12s ease;
+    }
+    .tab:hover{transform: translateY(-1px); border-color: rgba(122,166,255,.35); color:var(--text)}
+    .tab.active{
+      background: linear-gradient(180deg, rgba(122,166,255,.20), rgba(122,166,255,.08));
+      border-color: rgba(122,166,255,.55);
+      color:var(--text);
+    }
+
+    main{padding-top:16px}
+    .grid{display:grid; gap:14px}
+    .grid.two{grid-template-columns: 1.3fr .9fr}
+    .grid.three{grid-template-columns: repeat(3, 1fr)}
+    @media (max-width: 940px){
+      .grid.two, .grid.three{grid-template-columns:1fr}
+      .brand{min-width:auto}
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:16px;
+      box-shadow: var(--shadow);
+    }
+    [data-theme="light"] .card{
+      background: linear-gradient(180deg, rgba(255,255,255,1), rgba(242,246,255,1));
+    }
+    .card h2{margin:0 0 8px;font-size:18px}
+    .card h3{margin:0 0 8px;font-size:15px}
+    .muted{color:var(--muted)}
+    .kpi{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    .kpi .pill{
+      padding:10px 12px;border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      display:flex;gap:10px;align-items:center;
+      min-width: 190px;
+    }
+    .pill strong{font-size:14px}
+    .pill span{display:block;font-size:12px;color:var(--muted)}
+    .hero{
+      padding:18px;
+      border-radius: var(--radius);
+      border:1px solid rgba(122,166,255,.35);
+      background: radial-gradient(800px 400px at 20% 0%, rgba(122,166,255,.25), transparent 60%),
+                  radial-gradient(700px 420px at 80% 10%, rgba(124,240,197,.18), transparent 55%),
+                  rgba(255,255,255,.03);
+    }
+    .hero h2{margin:0 0 6px;font-size:22px}
+    .hero p{margin:0 0 14px;color:var(--muted)}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+    .progressWrap{
+      padding:12px;border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+    .bar{
+      height:12px;border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.15);
+      overflow:hidden;
+    }
+    [data-theme="light"] .bar{background: rgba(12,16,32,.07)}
+    .bar > i{
+      display:block;height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(122,166,255,.9), rgba(124,240,197,.9));
+      border-radius:999px;
+      transition: width .35s ease;
+    }
+    .barText{display:flex;justify-content:space-between;gap:10px;margin-top:8px;color:var(--muted);font-size:12px}
+
+    .callout{
+      border:1px dashed rgba(255,255,255,.22);
+      background: rgba(255,255,255,.03);
+      padding:12px;border-radius:14px;
+    }
+    [data-theme="light"] .callout{border-color: rgba(12,16,32,.20)}
+    .callout.good{border-color: rgba(83,229,168,.55)}
+    .callout.warn{border-color: rgba(255,207,90,.55)}
+    .callout.danger{border-color: rgba(255,107,107,.55)}
+    .callout h4{margin:0 0 6px;font-size:13px}
+    .callout p{margin:0;color:var(--muted);font-size:13px}
+
+    label{display:block;font-size:12px;color:var(--muted);margin:10px 0 6px}
+    input, textarea, select{
+      width:100%;
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--border);
+      border-radius: 14px;
+      padding:10px 12px;
+      color:var(--text);
+      outline:none;
+    }
+    [data-theme="light"] input,[data-theme="light"] textarea,[data-theme="light"] select{
+      background:#fff;
+    }
+    input:focus, textarea:focus, select:focus{
+      border-color: rgba(122,166,255,.55);
+      box-shadow: 0 0 0 4px var(--focus);
+    }
+    textarea{min-height:120px;resize:vertical}
+
+    .list{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+    .list li{
+      padding:10px 12px;border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.02);
+      display:flex;gap:10px;align-items:flex-start;
+    }
+    .list li b{font-size:13px}
+    .list li span{color:var(--muted);font-size:13px}
+
+    .badge{
+      font-size:11px;
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      color:var(--muted);
+      background: rgba(255,255,255,.03);
+    }
+    .badge.good{border-color: rgba(83,229,168,.55); color: var(--good)}
+    .badge.warn{border-color: rgba(255,207,90,.55);  color: var(--warn)}
+    .badge.danger{border-color: rgba(255,107,107,.55); color: var(--danger)}
+
+    .accordion{display:grid;gap:10px;margin-top:10px}
+    details{
+      border:1px solid var(--border);
+      border-radius:14px;
+      background: rgba(255,255,255,.02);
+      padding:10px 12px;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:700;
+      display:flex;justify-content:space-between;gap:10px;align-items:center;
+    }
+    details p{color:var(--muted);margin:8px 0 0;font-size:13px}
+    .cols{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+    @media(max-width:720px){.cols{grid-template-columns:1fr}}
+
+    .svgWrap{
+      border-radius: var(--radius2);
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.02);
+      padding:10px;
+      overflow:hidden;
+    }
+    .quizQ{
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+      background: rgba(255,255,255,.02);
+      margin-top:10px;
+    }
+    .quizQ h4{margin:0 0 8px;font-size:13px}
+    .options{display:grid;gap:8px}
+    .opt{
+      display:flex;align-items:center;gap:10px;
+      padding:10px 12px;border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.02);
+      cursor:pointer;
+      transition: transform .1s ease, border-color .1s ease;
+      user-select:none;
+    }
+    .opt:hover{transform: translateY(-1px); border-color: rgba(122,166,255,.35)}
+    .opt input{width:auto;margin:0}
+    .feedback{margin-top:8px;color:var(--muted);font-size:13px}
+    .feedback.ok{color:var(--good)}
+    .feedback.no{color:var(--danger)}
+
+    .gridAcordes{display:grid;gap:12px;grid-template-columns: repeat(2, 1fr)}
+    @media(max-width:820px){.gridAcordes{grid-template-columns:1fr}}
+    .chord{
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:14px;
+      background: rgba(255,255,255,.02);
+    }
+    .chordHead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .diagram{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+      white-space: pre;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.14);
+      margin-top:10px;
+      overflow:auto;
+    }
+    [data-theme="light"] .diagram{background: rgba(12,16,32,.06)}
+    .checkRow{display:flex;align-items:center;gap:10px;margin-top:10px}
+    .checkRow input{width:auto}
+
+    .meter{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+    .meter input[type="range"]{width:240px}
+    .mono{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size:12px;color:var(--muted)
+    }
+
+    .modalBackdrop{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      z-index:100;
+    }
+    .modal{
+      width:min(780px, 100%);
+      border-radius: 22px;
+      border:1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      padding:16px;
+    }
+    [data-theme="light"] .modal{background:#fff}
+    .modalHead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .modalHead h3{margin:0}
+    .modalBody{margin-top:10px;color:var(--muted)}
+    .timerBig{font-size:24px;font-weight:800;color:var(--text)}
+    footer{
+      margin-top:20px;
+      padding-top:18px;
+      border-top:1px solid var(--border);
+      color:var(--muted);
+      display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    }
+    .hidden{display:none !important}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <header>
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2c4.2 2.2 7 5.7 7 9.8 0 4.7-3.4 8.2-7 10.2-3.6-2-7-5.5-7-10.2C5 7.7 7.8 4.2 12 2Z" stroke="currentColor" stroke-width="1.6" opacity=".9"/>
+              <path d="M12 6.3v9.9" stroke="currentColor" stroke-width="1.6" opacity=".9"/>
+              <circle cx="12" cy="10.8" r="1.2" fill="currentColor" opacity=".9"/>
+            </svg>
+          </div>
+          <div>
+            <h1>Primeiros Acordes — Violão Básico</h1>
+            <p>Aprenda do zero: postura, acordes, ritmo e sua primeira música.</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <span class="chip" id="saveStatus" aria-live="polite">🟦 Offline • salvando localmente</span>
+          <button class="btn ghost" id="toggleTheme" type="button" aria-label="Alternar modo claro/escuro">
+            <span aria-hidden="true">🌗</span> <span>Modo</span>
+          </button>
+          <button class="btn primary" id="goStart" type="button">
+            <span aria-hidden="true">▶</span> <span>Começar agora</span>
+          </button>
+        </div>
+      </header>
+
+      <nav aria-label="Abas do curso">
+        <button class="tab active" data-tab="home">Home</button>
+        <button class="tab" data-tab="instrumento">Conhecendo o Violão</button>
+        <button class="tab" data-tab="postura">Postura e Técnica</button>
+        <button class="tab" data-tab="acordes">Primeiros Acordes</button>
+        <button class="tab" data-tab="ritmo">Ritmo e Batidas</button>
+        <button class="tab" data-tab="musica">Primeira Música</button>
+        <button class="tab" data-tab="pratica">Prática Guiada</button>
+        <button class="tab" data-tab="avaliacao">Avaliação</button>
+      </nav>
+    </div>
+  </div>
+
+  <main class="container" id="top">
+    <section class="tabPanel" id="tab-home">
+      <div class="hero">
+        <h2>Você vai começar simples — e progredir com segurança.</h2>
+        <p>
+          Este curso foi pensado para iniciantes: prática curta, explicações claras, metas pequenas e feedback rápido.
+          Tudo para você <b>criar base</b> e ganhar autonomia.
+        </p>
+        <div class="row">
+          <span class="badge good">Construtivismo</span>
+          <span class="badge warn">Aprendizagem Significativa</span>
+          <span class="badge">Sociocultural</span>
+          <span class="badge">Autonomia e rotina</span>
+        </div>
+      </div>
+
+      <div class="grid two" style="margin-top:14px;">
+        <div class="card">
+          <h2>Atividade 1 — Seu primeiro som 🎶</h2>
+          <p class="muted">
+            Pegue o violão, toque as cordas soltas devagar e observe o som mais grave e o mais agudo.
+            Depois, registre abaixo.
+          </p>
+
+          <ol class="list" style="list-style:decimal; padding-left:18px;">
+            <li style="display:list-item;border:none;background:transparent;padding:0;color:var(--muted);">
+              Toque cada corda solta lentamente (uma por vez).
+            </li>
+            <li style="display:list-item;border:none;background:transparent;padding:0;color:var(--muted);">
+              Identifique a corda com som mais grave e a mais aguda.
+            </li>
+            <li style="display:list-item;border:none;background:transparent;padding:0;color:var(--muted);">
+              Registre sua resposta no formulário.
+            </li>
+          </ol>
+
+          <div class="cols" style="margin-top:10px;">
+            <div>
+              <label for="grave">Corda mais grave</label>
+              <input id="grave" placeholder="Ex.: 6ª corda (Mi grave)" />
+            </div>
+            <div>
+              <label for="aguda">Corda mais aguda</label>
+              <input id="aguda" placeholder="Ex.: 1ª corda (Mi agudo)" />
+            </div>
+          </div>
+
+          <div class="row" style="margin-top:12px;">
+            <button class="btn primary" id="saveAtividade" type="button">Salvar resposta</button>
+            <button class="btn" id="clearAtividade" type="button">Limpar</button>
+            <span class="muted" id="atividadeMsg" aria-live="polite"></span>
+          </div>
+
+          <div class="callout good" style="margin-top:12px;">
+            <h4>Dica rápida</h4>
+            <p>Se você ainda não sabe o nome das cordas, tudo bem. Escreva “1ª”, “2ª”… e depois conferimos na aba “Conhecendo o Violão”.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Seu progresso no curso</h2>
+          <p class="muted">O progresso é calculado pelas suas marcações (checklist + acordes aprendidos + conclusão do módulo).</p>
+
+          <div class="progressWrap">
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <i id="progressBar"></i>
+            </div>
+            <div class="barText">
+              <span id="progressLabel">0% completo</span>
+              <span class="mono" id="progressDetails">0/0 itens</span>
+            </div>
+          </div>
+
+          <div style="margin-top:12px" class="callout">
+            <h4>Checklist da semana ✅</h4>
+            <p>Marque o que você praticou. Isso atualiza seu progresso automaticamente.</p>
+          </div>
+
+          <ul class="list" id="checklist"></ul>
+        </div>
+      </div>
+
+      <div class="grid three" style="margin-top:14px;">
+        <div class="card">
+          <h3>Como este curso funciona</h3>
+          <ul class="list">
+            <li><b>Prática em passos pequenos</b> <span>Rotina curta e consistente; você aprende fazendo.</span></li>
+            <li><b>Repertório familiar</b> <span>Ligamos os acordes a músicas simples e conhecidas.</span></li>
+            <li><b>Mediação e apoio</b> <span>Modelos (vídeos) + espaço para dúvidas e autoavaliação.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Público-alvo</h3>
+          <ul class="list">
+            <li><b>Iniciantes</b> <span>A partir de 10 anos (ou qualquer idade com interesse).</span></li>
+            <li><b>Autodidatas</b> <span>Quem quer aprender sozinho, com guia claro.</span></li>
+            <li><b>Escola / curso livre</b> <span>Materiais prontos para usar em sala ou em casa.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Objetivos</h3>
+          <ul class="list">
+            <li><b>Conhecer o instrumento</b> <span>Partes, cordas, afinação.</span></li>
+            <li><b>Postura e técnica</b> <span>Mãos, pressão nas cordas, conforto.</span></li>
+            <li><b>Acordes e ritmo</b> <span>5 acordes + batida simples + 1 música completa.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <h2>Minhas anotações</h2>
+        <p class="muted">Use este espaço para registrar dúvidas, metas e o que você percebeu na prática. Fica salvo no seu navegador.</p>
+        <textarea id="notes" placeholder="Escreva aqui..."></textarea>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn primary" id="saveNotes" type="button">Salvar anotações</button>
+          <button class="btn" id="clearNotes" type="button">Limpar</button>
+          <span class="muted" id="notesMsg" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabPanel hidden" id="tab-instrumento">
+      <div class="grid two">
+        <div class="card">
+          <h2>Conhecendo o Violão</h2>
+          <p class="muted">
+            Antes de tocar “de verdade”, vale entender o básico: partes do violão, cordas e afinação.
+            Isso deixa seu estudo mais rápido (você sabe o que procurar e como corrigir).
+          </p>
+
+          <div class="accordion">
+            <details open>
+              <summary>Partes do violão <span class="badge">Visual</span></summary>
+              <p>Corpo, boca, cavalete, braço, trastes, tarraxas e pestana. Use a ilustração ao lado.</p>
+            </details>
+            <details>
+              <summary>Nomes das cordas (E A D G B E) <span class="badge">Memória</span></summary>
+              <p>Da 6ª para a 1ª: <b>E</b> (Mi grave), <b>A</b> (Lá), <b>D</b> (Ré), <b>G</b> (Sol), <b>B</b> (Si), <b>E</b> (Mi agudo).</p>
+            </details>
+            <details>
+              <summary>Numeração das cordas <span class="badge">Base</span></summary>
+              <p>A 1ª corda é a mais fina (Mi agudo). A 6ª é a mais grossa (Mi grave).</p>
+            </details>
+            <details>
+              <summary>Afinação básica <span class="badge warn">Prática</span></summary>
+              <p>Se puder, use um afinador (app). Por enquanto, o importante é: cordas bem afinadas = som limpo e estudo mais eficiente.</p>
+            </details>
+          </div>
+
+          <div class="callout warn" style="margin-top:12px;">
+            <h4>Atalho para aprender rápido</h4>
+            <p>Na dúvida, sempre volte a 2 pontos: afinação + postura. Eles resolvem 70% dos problemas de iniciante.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Ilustração do violão (simplificada)</h2>
+          <p class="muted">Uma referência rápida para localizar as partes do instrumento.</p>
+          <div class="svgWrap" aria-label="Ilustração do violão">
+            <svg viewBox="0 0 680 360" width="100%" height="auto" role="img" aria-label="Diagrama simples do violão">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="currentColor" stop-opacity=".18"/>
+                  <stop offset="1" stop-color="currentColor" stop-opacity=".06"/>
+                </linearGradient>
+              </defs>
+              <path d="M240 110c-40 0-80 35-80 80s40 80 80 80c30 0 60-16 72-40h50c12 24 42 40 72 40 40 0 80-35 80-80s-40-80-80-80c-30 0-60 16-72 40h-50c-12-24-42-40-72-40Z"
+                    fill="url(#g1)" stroke="currentColor" stroke-opacity=".55" stroke-width="2"/>
+              <circle cx="340" cy="190" r="26" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="2"/>
+              <rect x="372" y="208" width="66" height="12" rx="6" fill="currentColor" opacity=".12" stroke="currentColor" stroke-opacity=".35"/>
+              <rect x="430" y="170" width="190" height="40" rx="18" fill="url(#g1)" stroke="currentColor" stroke-opacity=".55" stroke-width="2"/>
+              <g opacity=".6" stroke="currentColor" stroke-opacity=".35">
+                <line x1="465" y1="174" x2="465" y2="206"/>
+                <line x1="495" y1="174" x2="495" y2="206"/>
+                <line x1="525" y1="174" x2="525" y2="206"/>
+                <line x1="555" y1="174" x2="555" y2="206"/>
+                <line x1="585" y1="174" x2="585" y2="206"/>
+              </g>
+              <rect x="612" y="160" width="56" height="60" rx="18" fill="url(#g1)" stroke="currentColor" stroke-opacity=".55" stroke-width="2"/>
+              <g opacity=".7" fill="currentColor">
+                <circle cx="628" cy="174" r="4" opacity=".35"/>
+                <circle cx="652" cy="174" r="4" opacity=".35"/>
+                <circle cx="628" cy="206" r="4" opacity=".35"/>
+                <circle cx="652" cy="206" r="4" opacity=".35"/>
+              </g>
+              <g font-family="ui-sans-serif, system-ui" font-size="13" fill="currentColor" opacity=".9">
+                <text x="92" y="140">Corpo</text>
+                <line x1="130" y1="142" x2="200" y2="162" stroke="currentColor" stroke-opacity=".5"/>
+                <text x="170" y="240">Boca</text>
+                <line x1="205" y1="238" x2="314" y2="202" stroke="currentColor" stroke-opacity=".5"/>
+                <text x="390" y="265">Cavalete</text>
+                <line x1="420" y1="262" x2="405" y2="220" stroke="currentColor" stroke-opacity=".5"/>
+                <text x="470" y="135">Braço / Trastes</text>
+                <line x1="510" y1="138" x2="520" y2="172" stroke="currentColor" stroke-opacity=".5"/>
+                <text x="585" y="260">Tarraxas</text>
+                <line x1="600" y1="255" x2="635" y2="216" stroke="currentColor" stroke-opacity=".5"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="quizQ" id="quizInstrumento">
+            <h4>Mini-quiz (3 perguntas)</h4>
+            <div class="options">
+              <div class="opt">
+                <input type="radio" name="q1" value="a" id="q1a">
+                <label for="q1a" style="margin:0">A 1ª corda é a mais grossa.</label>
+              </div>
+              <div class="opt">
+                <input type="radio" name="q1" value="b" id="q1b">
+                <label for="q1b" style="margin:0">A 6ª corda é a mais grave.</label>
+              </div>
+              <div class="opt">
+                <input type="radio" name="q1" value="c" id="q1c">
+                <label for="q1c" style="margin:0">As cordas não têm nome.</label>
+              </div>
+            </div>
+
+            <div class="options" style="margin-top:10px">
+              <div class="opt">
+                <input type="radio" name="q2" value="a" id="q2a">
+                <label for="q2a" style="margin:0">Os trastes ficam no corpo, perto do cavalete.</label>
+              </div>
+              <div class="opt">
+                <input type="radio" name="q2" value="b" id="q2b">
+                <label for="q2b" style="margin:0">Os trastes ficam no braço do violão.</label>
+              </div>
+              <div class="opt">
+                <input type="radio" name="q2" value="c" id="q2c">
+                <label for="q2c" style="margin:0">O cavalete fica na cabeça.</label>
+              </div>
+            </div>
+
+            <div class="options" style="margin-top:10px">
+              <div class="opt">
+                <input type="radio" name="q3" value="a" id="q3a">
+                <label for="q3a" style="margin:0">Afinar não muda nada no estudo.</label>
+              </div>
+              <div class="opt">
+                <input type="radio" name="q3" value="b" id="q3b">
+                <label for="q3b" style="margin:0">Afinar ajuda o som ficar correto.</label>
+              </div>
+              <div class="opt">
+                <input type="radio" name="q3" value="c" id="q3c">
+                <label for="q3c" style="margin:0">Afinar só serve para profissionais.</label>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:12px;">
+              <button class="btn primary small" id="corrigirQuiz" type="button">Corrigir quiz</button>
+              <button class="btn small" id="resetQuiz" type="button">Reiniciar</button>
+              <span class="feedback" id="quizFeedback" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabPanel hidden" id="tab-postura">
+      <div class="grid two">
+        <div class="card">
+          <h2>Postura e Técnica Básica</h2>
+          <p class="muted">
+            Postura não é “perfeição”: é conforto + repetição. Se doer, ajuste.
+          </p>
+
+          <div class="grid three" style="margin-top:10px;">
+            <div class="callout">
+              <h4>Como sentar</h4>
+              <p>Coluna confortável, ombros soltos, violão apoiado firme (sem apertar).</p>
+            </div>
+            <div class="callout">
+              <h4>Mão esquerda</h4>
+              <p>Polegar atrás do braço; dedos curvos; pressione perto do traste.</p>
+            </div>
+            <div class="callout">
+              <h4>Mão direita</h4>
+              <p>Relaxe o punho; comece com batidas suaves em cordas soltas.</p>
+            </div>
+          </div>
+
+          <div class="callout warn" style="margin-top:12px;">
+            <h4>Comando de iniciante: “som limpo”</h4>
+            <p>Se o som “trinca”, aproxime o dedo do traste e pressione um pouco mais (sem força exagerada).</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Exercício 1-2-3-4 (digitação)</h2>
+          <p class="muted">
+            Objetivo: coordenar os dedos da mão esquerda. Faça devagar, com som limpo.
+          </p>
+          <ul class="list">
+            <li><b>Passo 1</b> <span>Na 1ª corda, toque 1-2-3-4 (indicador, médio, anelar, mindinho).</span></li>
+            <li><b>Passo 2</b> <span>Repita na 2ª, 3ª… até a 6ª corda.</span></li>
+            <li><b>Passo 3</b> <span>Volte descendo (6ª → 1ª).</span></li>
+          </ul>
+
+          <div class="row" style="margin-top:12px;">
+            <button class="btn primary" id="start60" type="button">Iniciar temporizador de 60s</button>
+            <button class="btn" id="stop60" type="button">Parar</button>
+            <span class="timerBig" id="timer60">01:00</span>
+          </div>
+
+          <div class="callout good" style="margin-top:12px;">
+            <h4>Meta realista</h4>
+            <p>1 minuto por dia já dá resultado. Melhor pouco e sempre, do que muito e raro.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabPanel hidden" id="tab-acordes">
+      <div class="card">
+        <h2>Primeiros Acordes</h2>
+        <p class="muted">
+          Aqui estão os “comandos básicos” da linguagem violonística: formar acordes, entender o diagrama e marcar progresso.
+          Marque como aprendido quando conseguir <b>som limpo + troca lenta</b>.
+        </p>
+      </div>
+
+      <div class="gridAcordes" style="margin-top:14px;" id="chordsGrid"></div>
+
+      <div class="card" style="margin-top:14px;">
+        <h2>Dica de estudo (curta e eficaz)</h2>
+        <div class="grid two">
+          <div class="callout">
+            <h4>Regra dos 20 segundos</h4>
+            <p>Forme o acorde e segure 20s. Ajuste dedos até sair limpo. Repita 3x.</p>
+          </div>
+          <div class="callout">
+            <h4>Troca lenta</h4>
+            <p>Troque de um acorde para outro em câmera lenta. Velocidade vem depois.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabPanel hidden" id="tab-ritmo">
+      <div class="grid two">
+        <div class="card">
+          <h2>Ritmo e Batidas</h2>
+          <p class="muted">
+            Ritmo é o “andar” da música. Comece com uma batida simples e constante.
+          </p>
+
+          <div class="callout good">
+            <h4>Batida base (iniciante)</h4>
+            <p style="font-size:16px;letter-spacing:1px;color:var(--text);margin-top:6px"><b>↓ ↓ ↑ ↑ ↓ ↑</b></p>
+            <p>Pratique primeiro em cordas soltas. Depois aplique em <b>Em</b>.</p>
+          </div>
+
+          <div class="callout warn" style="margin-top:12px;">
+            <h4>Comando essencial</h4>
+            <p>Mantenha o pulso: mesmo se errar o acorde, não pare o ritmo.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Metrônomo (simples)</h2>
+          <p class="muted">
+            Use para estabilizar o tempo. Ajuste BPM e clique em “Ativar”.
+          </p>
+
+          <div class="meter">
+            <label for="bpm" style="margin:0">BPM</label>
+            <input type="range" id="bpm" min="40" max="180" value="80">
+            <span class="badge" id="bpmLabel">80</span>
+          </div>
+
+          <div class="row" style="margin-top:10px;">
+            <button class="btn primary" id="startMet" type="button">Ativar metrônomo</button>
+            <button class="btn" id="stopMet" type="button">Parar</button>
+            <span class="muted" id="metStatus" aria-live="polite"></span>
+          </div>
+
+          <div class="callout" style="margin-top:12px;">
+            <h4>Exercício</h4>
+            <p>Toque 8 batidas em cordas soltas, sem variar a força. O objetivo é constância.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabPanel hidden" id="tab-musica">
+      <div class="grid two">
+        <div class="card">
+          <h2>Primeira Música</h2>
+          <p class="muted">
+            Vamos usar uma progressão clássica, ótima para treinar trocas:
+          </p>
+          <div class="callout good">
+            <h4>Progressão</h4>
+            <p style="font-size:16px;margin-top:6px;color:var(--text)"><b>Em – G – D – C</b></p>
+            <p>Faça bem devagar. Som limpo e tempo constante.</p>
+          </div>
+
+          <ul class="list">
+            <li><b>Passo 1</b> <span>Treine cada acorde isolado (20s).</span></li>
+            <li><b>Passo 2</b> <span>Faça trocas lentas (Em→G, G→D, D→C).</span></li>
+            <li><b>Passo 3</b> <span>Inclua a batida ↓ ↓ ↑ ↑ ↓ ↑.</span></li>
+            <li><b>Passo 4</b> <span>Toque 2 voltas completas sem parar.</span></li>
+          </ul>
+
+          <div class="row" style="margin-top:12px;">
+            <button class="btn primary" id="openPractice" type="button">Iniciar prática guiada</button>
+            <button class="btn" id="concluirModulo" type="button">Concluir módulo</button>
+            <span class="muted" id="moduloMsg" aria-live="polite"></span>
+          </div>
+
+          <div class="callout warn" style="margin-top:12px;">
+            <h4>Se travar nas trocas…</h4>
+            <p>Volte para “troca lenta” e simplifique a batida (apenas ↓ ↓ ↓ ↓).</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Materiais Web (layout)</h2>
+          <p class="muted">Esta seção é um “esqueleto” de recursos. Você pode depois ligar com links reais.</p>
+
+          <ul class="list">
+            <li><b>Vídeos</b> <span>Demonstrativos (lento e normal).</span></li>
+            <li><b>PDF</b> <span>Diagramas de acordes e exercícios.</span></li>
+            <li><b>Áudios</b> <span>Base de treino e exemplos.</span></li>
+            <li><b>Fórum</b> <span>Espaço para dúvidas (placeholder).</span></li>
+            <li><b>Quiz</b> <span>Checagem rápida do conteúdo.</span></li>
+          </ul>
+
+          <div class="callout" style="margin-top:12px;">
+            <h4>O que se espera do aluno</h4>
+            <p>Executar 5 acordes, fazer trocas com fluidez básica, manter uma batida simples e tocar 1 música completa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabPanel hidden" id="tab-pratica">
+      <div class="grid two">
+        <div class="card">
+          <h2>Prática Guiada</h2>
+          <p class="muted">
+            Aqui você organiza a rotina (mesmo sem backend). Use os cards como roteiro.
+          </p>
+
+          <div class="grid three" style="margin-top:10px;">
+            <div class="callout">
+              <h4>Vídeos lentos</h4>
+              <p>Espaço para inserir vídeos (placeholder).</p>
+            </div>
+            <div class="callout">
+              <h4>Metrônomo</h4>
+              <p>Use a aba “Ritmo e Batidas” para treinar tempo.</p>
+            </div>
+            <div class="callout">
+              <h4>Desafios</h4>
+              <p>Ex.: tocar 2 voltas sem parar, com som limpo.</p>
+            </div>
+          </div>
+
+          <div class="callout good" style="margin-top:12px;">
+            <h4>Modelo de rotina (10 minutos)</h4>
+            <p>2 min cordas soltas • 4 min acordes • 4 min música (bem devagar).</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Enviar vídeo (interface)</h2>
+          <p class="muted">Sem backend: apenas seleciona o arquivo e mostra o nome.</p>
+
+          <label for="videoFile">Selecione um vídeo</label>
+          <input type="file" id="videoFile" accept="video/*" />
+          <div class="callout" style="margin-top:12px;">
+            <h4>Arquivo selecionado</h4>
+            <p id="videoName" class="muted">Nenhum arquivo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabPanel hidden" id="tab-avaliacao">
+      <div class="grid two">
+        <div class="card">
+          <h2>Avaliação Formativa</h2>
+          <p class="muted">Pequenas checagens para você perceber evolução.</p>
+
+          <div class="quizQ" id="quizAvaliacao">
+            <h4>Quiz rápido</h4>
+            <div class="options">
+              <div class="opt">
+                <input type="radio" name="qa1" value="a" id="qa1a">
+                <label for="qa1a" style="margin:0">Para som limpo, é melhor apertar no meio do traste.</label>
+              </div>
+              <div class="opt">
+                <input type="radio" name="qa1" value="b" id="qa1b">
+                <label for="qa1b" style="margin:0">Para som limpo, pressione perto do traste.</label>
+              </div>
+            </div>
+
+            <div class="options" style="margin-top:10px">
+              <div class="opt">
+                <input type="radio" name="qa2" value="a" id="qa2a">
+                <label for="qa2a" style="margin:0">Se errar o acorde, é melhor parar o ritmo.</label>
+              </div>
+              <div class="opt">
+                <input type="radio" name="qa2" value="b" id="qa2b">
+                <label for="qa2b" style="margin:0">Mesmo errando, tente manter o pulso.</label>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:12px;">
+              <button class="btn primary small" id="corrigirQuizAva" type="button">Corrigir</button>
+              <button class="btn small" id="resetQuizAva" type="button">Reiniciar</button>
+              <span class="feedback" id="quizAvaFeedback" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="callout" style="margin-top:12px;">
+            <h4>Autoavaliação</h4>
+            <p>Como você se sente hoje com os acordes básicos?</p>
+            <div class="meter">
+              <span class="badge">1</span>
+              <input type="range" id="selfRate" min="1" max="5" value="3">
+              <span class="badge">5</span>
+              <span class="badge" id="selfLabel">3</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="card">
+          <h2>Avaliação Final</h2>
+          <p class="muted">Sem pressão: é um “fechamento” do básico.</p>
+
+          <ul class="list">
+            <li>
+              <div style="width:100%">
+                <div class="checkRow">
+                  <input type="checkbox" id="finalRecord">
+                  <label for="finalRecord" style="margin:0">Gravar uma música simples (Em–G–D–C)</label>
+                </div>
+                <label for="finalLink">Cole um link (opcional)</label>
+                <input id="finalLink" placeholder="Ex.: link do vídeo (YouTube/Drive)"/>
+              </div>
+            </li>
+            <li>
+              <div style="width:100%">
+                <div class="checkRow">
+                  <input type="checkbox" id="finalClean">
+                  <label for="finalClean" style="margin:0">Som limpo em 3 acordes (no mínimo)</label>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div style="width:100%">
+                <div class="checkRow">
+                  <input type="checkbox" id="finalRhythm">
+                  <label for="finalRhythm" style="margin:0">Manter batida simples sem parar</label>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <div class="row" style="margin-top:12px;">
+            <button class="btn primary" id="gerarRelatorio" type="button">Gerar relatório do aluno</button>
+            <button class="btn" id="copiarRelatorio" type="button">Copiar</button>
+            <span class="muted" id="relMsg" aria-live="polite"></span>
+          </div>
+
+          <label for="relatorio">Relatório</label>
+          <textarea id="relatorio" placeholder="Seu relatório aparecerá aqui..."></textarea>
+
+          <div class="callout good" style="margin-top:12px;">
+            <h4>Critério realista</h4>
+            <p>Se você tocou uma música simples devagar, com tempo constante, você já “passou” no básico.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Primeiros Acordes – Violão Básico | Curso introdutório</div>
+      <div><a href="#top" id="backTop">Voltar ao topo ↑</a></div>
+    </footer>
+  </main>
+
+  <div class="modalBackdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-label="Prática guiada">
+    <div class="modal">
+      <div class="modalHead">
+        <h3>Prática guiada — 3 minutos</h3>
+        <button class="btn small" id="closeModal" type="button">Fechar</button>
+      </div>
+      <div class="modalBody">
+        <p class="muted">Siga a sequência abaixo, com calma. Se errar, apenas continue no tempo.</p>
+        <ul class="list">
+          <li><b>1 min</b> <span>Troca lenta: Em → G → D → C (sem batida).</span></li>
+          <li><b>1 min</b> <span>Batida simples apenas para baixo: ↓ ↓ ↓ ↓</span></li>
+          <li><b>1 min</b> <span>Batida base: ↓ ↓ ↑ ↑ ↓ ↑ (bem devagar).</span></li>
+        </ul>
+        <div class="row" style="margin-top:12px;">
+          <button class="btn primary" id="start3min" type="button">Iniciar</button>
+          <button class="btn" id="stop3min" type="button">Parar</button>
+          <span class="timerBig" id="timer3min">03:00</span>
+          <span class="muted" id="modalMsg" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (sel, el=document) => el.querySelector(sel);
+    const $$ = (sel, el=document) => Array.from(el.querySelectorAll(sel));
+    const store = {
+      get(key, fallback){
+        try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+        catch(e){ return fallback; }
+      },
+      set(key, val){ localStorage.setItem(key, JSON.stringify(val)); },
+      del(key){ localStorage.removeItem(key); }
+    };
+
+    const themeKey = "pa_theme";
+    function applyTheme(theme){
+      document.documentElement.setAttribute("data-theme", theme);
+      store.set(themeKey, theme);
+    }
+    const savedTheme = store.get(themeKey, null);
+    applyTheme(savedTheme || "dark");
+    $("#toggleTheme").addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    const tabBtns = $$(".tab");
+    const panels = $$(".tabPanel");
+    function openTab(name){
+      tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      panels.forEach(p => p.classList.toggle("hidden", p.id !== `tab-${name}`));
+      store.set("pa_activeTab", name);
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+    tabBtns.forEach(btn => btn.addEventListener("click", () => openTab(btn.dataset.tab)));
+    const lastTab = store.get("pa_activeTab", "home");
+    openTab(lastTab);
+    $("#goStart").addEventListener("click", () => openTab("acordes"));
+
+    const actKey = "pa_atividade1";
+    function loadAtividade(){
+      const v = store.get(actKey, {grave:"", aguda:""});
+      $("#grave").value = v.grave || "";
+      $("#aguda").value = v.aguda || "";
+    }
+    function msg(el, text, ms=1800){
+      el.textContent = text;
+      if(ms){
+        setTimeout(()=>{ if(el.textContent===text) el.textContent=""; }, ms);
+      }
+    }
+    loadAtividade();
+    $("#saveAtividade").addEventListener("click", () => {
+      store.set(actKey, {grave: $("#grave").value.trim(), aguda: $("#aguda").value.trim()});
+      msg($("#atividadeMsg"), "✅ Resposta salva!");
+      updateProgress();
+    });
+    $("#clearAtividade").addEventListener("click", () => {
+      store.set(actKey, {grave:"", aguda:""});
+      loadAtividade();
+      msg($("#atividadeMsg"), "🧹 Limpo.");
+      updateProgress();
+    });
+
+    const notesKey = "pa_notes";
+    $("#notes").value = store.get(notesKey, "");
+    $("#saveNotes").addEventListener("click", () => {
+      store.set(notesKey, $("#notes").value);
+      msg($("#notesMsg"), "✅ Anotações salvas.");
+    });
+    $("#clearNotes").addEventListener("click", () => {
+      store.set(notesKey, "");
+      $("#notes").value = "";
+      msg($("#notesMsg"), "🧹 Limpo.");
+    });
+
+    const checklistItems = [
+      {id:"c1", text:"Afinei o violão (ou conferi a afinação)"},
+      {id:"c2", text:"Treinei cordas soltas por 2 minutos"},
+      {id:"c3", text:"Formei 2 acordes e segurei 20 segundos cada"},
+      {id:"c4", text:"Treinei trocas lentas (Em→G→D→C)"},
+      {id:"c5", text:"Pratiquei batida base ↓ ↓ ↑ ↑ ↓ ↑ por 2 minutos"},
+      {id:"c6", text:"Toquei 1 volta completa da progressão sem parar"}
+    ];
+    const checklistKey = "pa_checklist";
+    function renderChecklist(){
+      const saved = store.get(checklistKey, {});
+      const ul = $("#checklist");
+      ul.innerHTML = "";
+      checklistItems.forEach(item=>{
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <input type="checkbox" id="ck_${item.id}" ${saved[item.id] ? "checked":""} />
+          <div style="width:100%">
+            <b>${item.text}</b>
+            <div class="mono">Marcações salvam automaticamente</div>
+          </div>
+        `;
+        ul.appendChild(li);
+        li.querySelector("input").addEventListener("change", (e)=>{
+          const s = store.get(checklistKey, {});
+          s[item.id] = e.target.checked;
+          store.set(checklistKey, s);
+          updateProgress();
+        });
+      });
+    }
+    renderChecklist();
+
+    function correctInstrumentQuiz(){
+      const a1 = $("input[name='q1']:checked")?.value;
+      const a2 = $("input[name='q2']:checked")?.value;
+      const a3 = $("input[name='q3']:checked")?.value;
+      const fb = $("#quizFeedback");
+      if(!a1 || !a2 || !a3){
+        fb.className="feedback no";
+        fb.textContent="Responda as 3 perguntas.";
+        return;
+      }
+      let score = 0;
+      if(a1==="b") score++;
+      if(a2==="b") score++;
+      if(a3==="b") score++;
+      fb.className = "feedback " + (score===3 ? "ok":"no");
+      fb.textContent = score===3 ? "✅ Perfeito: 3/3!" : `Você fez ${score}/3. Revise e tente de novo.`;
+    }
+    $("#corrigirQuiz").addEventListener("click", correctInstrumentQuiz);
+    $("#resetQuiz").addEventListener("click", ()=>{
+      ["q1","q2","q3"].forEach(n => $$(`input[name='${n}']`).forEach(i => i.checked=false));
+      const fb = $("#quizFeedback"); fb.className="feedback"; fb.textContent="";
+    });
+
+    let t60 = null;
+    let remain60 = 60;
+    function render60(){
+      const m = String(Math.floor(remain60/60)).padStart(2,"0");
+      const s = String(remain60%60).padStart(2,"0");
+      $("#timer60").textContent = `${m}:${s}`;
+    }
+    render60();
+    $("#start60").addEventListener("click", ()=>{
+      if(t60) return;
+      t60 = setInterval(()=>{
+        remain60--;
+        if(remain60<=0){
+          remain60=0; render60();
+          clearInterval(t60); t60=null;
+          msg($("#saveStatus"), "✅ 60s concluídos!", 1400);
+          return;
+        }
+        render60();
+      }, 1000);
+    });
+    $("#stop60").addEventListener("click", ()=>{
+      clearInterval(t60); t60=null;
+      remain60=60; render60();
+    });
+
+    const chords = [
+      { id:"C", name:"C (Dó maior)", diagram:`E|--0--\nB|--1--\nG|--0--\nD|--2--\nA|--3--\nE|--x--` },
+      { id:"G", name:"G (Sol maior)", diagram:`E|--3--\nB|--0--\nG|--0--\nD|--0--\nA|--2--\nE|--3--` },
+      { id:"D", name:"D (Ré maior)", diagram:`E|--2--\nB|--3--\nG|--2--\nD|--0--\nA|--x--\nE|--x--` },
+      { id:"A", name:"A (Lá maior)", diagram:`E|--0--\nB|--2--\nG|--2--\nD|--2--\nA|--0--\nE|--x--` },
+      { id:"Em", name:"Em (Mi menor)", diagram:`E|--0--\nB|--0--\nG|--0--\nD|--2--\nA|--2--\nE|--0--` }
+    ];
+    const chordsKey = "pa_chordsLearned";
+    function renderChords(){
+      const learned = store.get(chordsKey, {});
+      const grid = $("#chordsGrid");
+      grid.innerHTML = "";
+      chords.forEach(ch => {
+        const div = document.createElement("div");
+        div.className = "chord";
+        const isOn = !!learned[ch.id];
+        div.innerHTML = `
+          <div class="chordHead">
+            <div>
+              <h3 style="margin:0">${ch.name}</h3>
+              <div class="muted" style="font-size:13px;margin-top:2px">Diagrama: cordas (E B G D A E) • x = não toca</div>
+            </div>
+            <span class="badge ${isOn ? "good":""}" id="badge_${ch.id}">${isOn ? "Aprendido" : "Em estudo"}</span>
+          </div>
+
+          <div class="diagram" aria-label="Diagrama do acorde">${ch.diagram}</div>
+
+          <div class="checkRow">
+            <input type="checkbox" id="learn_${ch.id}" ${isOn ? "checked":""}>
+            <label for="learn_${ch.id}" style="margin:0">Marcar como aprendido</label>
+          </div>
+        `;
+        grid.appendChild(div);
+        div.querySelector(`#learn_${ch.id}`).addEventListener("change", (e)=>{
+          const s = store.get(chordsKey, {});
+          s[ch.id] = e.target.checked;
+          store.set(chordsKey, s);
+          $(`#badge_${ch.id}`).textContent = e.target.checked ? "Aprendido" : "Em estudo";
+          $(`#badge_${ch.id}`).className = "badge " + (e.target.checked ? "good": "");
+          updateProgress();
+        });
+      });
+    }
+    renderChords();
+
+    let metInterval = null;
+    let audioCtx = null;
+    function clickSound(ac){
+      const o = ac.createOscillator();
+      const g = ac.createGain();
+      o.type = "square";
+      o.frequency.value = 900;
+      g.gain.value = 0.0001;
+      o.connect(g).connect(ac.destination);
+      o.start();
+      g.gain.exponentialRampToValueAtTime(0.18, ac.currentTime + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.07);
+      o.stop(ac.currentTime + 0.09);
+    }
+    function startMetronome(){
+      if(metInterval) return;
+      const bpm = parseInt($("#bpm").value, 10);
+      const ms = Math.round(60000 / bpm);
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      $("#metStatus").textContent = "🎧 Tocando...";
+      clickSound(audioCtx);
+      metInterval = setInterval(()=>clickSound(audioCtx), ms);
+    }
+    function stopMetronome(){
+      clearInterval(metInterval); metInterval = null;
+      $("#metStatus").textContent = "";
+    }
+    $("#bpm").addEventListener("input", (e)=> $("#bpmLabel").textContent = e.target.value);
+    $("#startMet").addEventListener("click", startMetronome);
+    $("#stopMet").addEventListener("click", stopMetronome);
+
+    const modal = $("#modalBackdrop");
+    let t3 = null;
+    let remain3 = 180;
+    function render3(){
+      const m = String(Math.floor(remain3/60)).padStart(2,"0");
+      const s = String(remain3%60).padStart(2,"0");
+      $("#timer3min").textContent = `${m}:${s}`;
+    }
+    render3();
+    function openModal(){
+      modal.style.display = "flex";
+      $("#modalMsg").textContent = "";
+    }
+    function closeModal(){
+      modal.style.display = "none";
+      stop3();
+    }
+    $("#openPractice").addEventListener("click", openModal);
+    $("#closeModal").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e)=>{ if(e.target===modal) closeModal(); });
+
+    function stop3(){
+      clearInterval(t3); t3=null;
+      remain3=180; render3();
+    }
+    $("#start3min").addEventListener("click", ()=>{
+      if(t3) return;
+      t3 = setInterval(()=>{
+        remain3--;
+        if(remain3<=0){
+          remain3=0; render3();
+          clearInterval(t3); t3=null;
+          $("#modalMsg").textContent = "✅ Prática concluída!";
+          const done = store.get("pa_practiceDone", 0) + 1;
+          store.set("pa_practiceDone", done);
+          updateProgress();
+          return;
+        }
+        render3();
+      }, 1000);
+    });
+    $("#stop3min").addEventListener("click", stop3);
+
+    const moduleKey = "pa_module1_done";
+    $("#concluirModulo").addEventListener("click", ()=>{
+      store.set(moduleKey, true);
+      msg($("#moduloMsg"), "✅ Módulo concluído! (salvo)");
+      updateProgress();
+    });
+
+    $("#videoFile").addEventListener("change", (e)=>{
+      const f = e.target.files?.[0];
+      $("#videoName").textContent = f ? `${f.name} (${Math.round(f.size/1024)} KB)` : "Nenhum arquivo.";
+    });
+
+    function correctEvalQuiz(){
+      const a1 = $("input[name='qa1']:checked")?.value;
+      const a2 = $("input[name='qa2']:checked")?.value;
+      const fb = $("#quizAvaFeedback");
+      if(!a1 || !a2){
+        fb.className="feedback no";
+        fb.textContent="Responda as 2 perguntas.";
+        return;
+      }
+      let score = 0;
+      if(a1==="b") score++;
+      if(a2==="b") score++;
+      fb.className = "feedback " + (score===2 ? "ok":"no");
+      fb.textContent = score===2 ? "✅ Ótimo: 2/2!" : `Você fez ${score}/2. Revise e tente de novo.`;
+    }
+    $("#corrigirQuizAva").addEventListener("click", correctEvalQuiz);
+    $("#resetQuizAva").addEventListener("click", ()=>{
+      ["qa1","qa2"].forEach(n => $$(`input[name='${n}']`).forEach(i => i.checked=false));
+      const fb = $("#quizAvaFeedback"); fb.className="feedback"; fb.textContent="";
+    });
+
+    const rateKey = "pa_selfRate";
+    $("#selfRate").value = store.get(rateKey, 3);
+    $("#selfLabel").textContent = $("#selfRate").value;
+    $("#selfRate").addEventListener("input", (e)=>{
+      $("#selfLabel").textContent = e.target.value;
+      store.set(rateKey, parseInt(e.target.value,10));
+    });
+
+    const finalKey = "pa_final";
+    function loadFinal(){
+      const v = store.get(finalKey, {record:false, clean:false, rhythm:false, link:""});
+      $("#finalRecord").checked = !!v.record;
+      $("#finalClean").checked = !!v.clean;
+      $("#finalRhythm").checked = !!v.rhythm;
+      $("#finalLink").value = v.link || "";
+    }
+    function saveFinal(){
+      store.set(finalKey, {
+        record: $("#finalRecord").checked,
+        clean: $("#finalClean").checked,
+        rhythm: $("#finalRhythm").checked,
+        link: $("#finalLink").value.trim()
+      });
+      updateProgress();
+    }
+    ["finalRecord","finalClean","finalRhythm"].forEach(id => $("#"+id).addEventListener("change", saveFinal));
+    $("#finalLink").addEventListener("input", saveFinal);
+    loadFinal();
+
+    $("#gerarRelatorio").addEventListener("click", ()=>{
+      const act = store.get(actKey, {grave:"", aguda:""});
+      const learned = store.get(chordsKey, {});
+      const final = store.get(finalKey, {record:false, clean:false, rhythm:false, link:""});
+      const rate = store.get(rateKey, 3);
+      const checklist = store.get(checklistKey, {});
+      const checklistDone = checklistItems.filter(i => checklist[i.id]).map(i=>i.text);
+
+      const learnedList = chords.filter(c => learned[c.id]).map(c=>c.name);
+      const notList = chords.filter(c => !learned[c.id]).map(c=>c.name);
+
+      const lines = [];
+      lines.push("RELATÓRIO — PRIMEIROS ACORDES (Violão Básico)");
+      lines.push("==========================================");
+      lines.push("");
+      lines.push("1) Atividade inicial (cordas soltas)");
+      lines.push(`- Corda mais grave: ${act.grave || "(não informado)"}`);
+      lines.push(`- Corda mais aguda: ${act.aguda || "(não informado)"}`);
+      lines.push("");
+      lines.push("2) Acordes");
+      lines.push(`- Marcados como aprendidos: ${learnedList.length ? learnedList.join(", ") : "(nenhum)"}`);
+      lines.push(`- Ainda em estudo: ${notList.length ? notList.join(", ") : "(nenhum)"}`);
+      lines.push("");
+      lines.push("3) Rotina / Checklist");
+      lines.push(`- Itens feitos nesta semana: ${checklistDone.length ? checklistDone.join(" | ") : "(nenhum marcado)"}`);
+      lines.push("");
+      lines.push("4) Autoavaliação (1–5)");
+      lines.push(`- Nota: ${rate}`);
+      lines.push("");
+      lines.push("5) Avaliação final (critérios)");
+      lines.push(`- Gravou música simples: ${final.record ? "Sim" : "Não"}`);
+      lines.push(`- Som limpo em 3 acordes: ${final.clean ? "Sim" : "Não"}`);
+      lines.push(`- Mantém batida simples: ${final.rhythm ? "Sim" : "Não"}`);
+      if(final.link) lines.push(`- Link: ${final.link}`);
+      lines.push("");
+      lines.push("Observação:");
+      lines.push("- Recomendação: manter prática curta (10 min/dia) e foco em som limpo + tempo constante.");
+
+      $("#relatorio").value = lines.join("\\n");
+      msg($("#relMsg"), "✅ Relatório gerado.");
+    });
+
+    $("#copiarRelatorio").addEventListener("click", async ()=>{
+      const txt = $("#relatorio").value.trim();
+      if(!txt){ msg($("#relMsg"), "Nada para copiar."); return; }
+      try{
+        await navigator.clipboard.writeText(txt);
+        msg($("#relMsg"), "📋 Copiado!");
+      }catch(e){
+        $("#relatorio").select();
+        document.execCommand("copy");
+        msg($("#relMsg"), "📋 Copiado (modo compatível)!");
+      }
+    });
+
+    function updateProgress(){
+      const checklist = store.get(checklistKey, {});
+      const learned = store.get(chordsKey, {});
+      const moduleDone = !!store.get(moduleKey, false);
+      const act = store.get(actKey, {grave:"", aguda:""});
+      const activityDone = (act.grave?.trim() && act.aguda?.trim());
+      const final = store.get(finalKey, {record:false, clean:false, rhythm:false, link:""});
+
+      const total = checklistItems.length + chords.length + 1 + 1 + 3;
+      let done = 0;
+
+      checklistItems.forEach(i => { if(checklist[i.id]) done++; });
+      chords.forEach(c => { if(learned[c.id]) done++; });
+      if(moduleDone) done++;
+      if(activityDone) done++;
+      if(final.record) done++;
+      if(final.clean) done++;
+      if(final.rhythm) done++;
+
+      const pct = Math.round((done/total)*100);
+      $("#progressBar").style.width = pct + "%";
+      $("#progressLabel").textContent = `${pct}% completo`;
+      $("#progressDetails").textContent = `${done}/${total} itens`;
+      $(".bar").setAttribute("aria-valuenow", String(pct));
+    }
+    updateProgress();
+
+    document.addEventListener("keydown", (e)=>{
+      if(e.key === "Escape" && modal.style.display === "flex") closeModal();
+    });
+  </script>
+</body>
+</html>
